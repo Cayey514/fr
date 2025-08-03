@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconciliación de Amor | Mensajes del Corazón</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ff8e8e;
+            --dark-color: #333;
+            --light-color: #fff;
+            --bg-color: #fff5f5;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-color);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Heart Animation */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float 6s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Gallery Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-item {
+            background: var(--light-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 40%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            color: var(--light-color);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: transparent;
+        }
+        
+        /* Message Styles */
+        .message {
+            background: var(--light-color);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+        
+        .message h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+        }
+        
+        .message p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Love Meter */
+        .love-meter {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .love-meter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .meter-container {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .meter {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            border-radius: 15px;
+            transition: width 2s ease;
+        }
+        
+        .meter-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--light-color);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        footer > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        .heart-btn {
+            background: var(--light-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .heart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .heart-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--light-color);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .message h2, .love-meter h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .message, .love-meter {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <header class="animate_animated animate_fadeIn">
+            <h1>El Amor Merece Otra Oportunidad</h1>
+            <p class="subtitle">"Los grandes amores superan los grandes errores. El perdón es el puente que une dos corazones separados por el dolor."</p>
+        </header>
+        
+        <div class="message animate_animated animate_fadeInUp">
+            <h2>Para ti, mi amor...</h2>
+            <p>Las palabras a veces no alcanzan para expresar lo que siento, pero quiero que sepas que cada momento a tu lado ha sido invaluable.</p>
+            <p>Reconozco mis errores y me duele haber causado dolor en tu corazón. Hoy te pido perdón con toda la sinceridad de mi alma.</p>
+        </div>
+        
+        <div class="love-meter animate_animated animate_fadeInUp">
+            <h2>Nuestro amor es fuerte</h2>
+            <div class="meter-container">
+                <div class="meter" id="loveMeter"></div>
+            </div>
+            <p class="meter-text" id="meterText">El amor puede superar cualquier obstáculo si ambos luchamos por él</p>
+        </div>
+        
+        <div class="gallery">
+            <!-- Imagen 1 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="1.jpeg"Pareja abrazada en la playa" class="gallery-img">
+                <div class="gallery-caption">"Tu abrazo es mi lugar favorito en el mundo"</div>
+            </div>
+            
+            <!-- Imagen 2 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="yeh.jpg.jpeg" alt="Manos entrelazadas" class="gallery-img">
+                <div class="gallery-caption">"Nuestras manos están hechas para estar unidas"</div>
+            </div>
+            
+            <!-- Imagen 3 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="3.jpg.jpeg" alt="Pareja riendo" class="gallery-img">
+                <div class="gallery-caption">"Tu risa es mi sonido favorito"</div>
+            </div>
+            
+            <!-- Imagen 4 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="4.jpg.jpeg" alt="Pareja en la cama" class="gallery-img">
+                <div class="gallery-caption">"Despertar a tu lado es mi mayor bendición"</div>
+            </div>
+            
+            <!-- Imagen 5 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="5.jpg.jpeg" alt="Corazón en la arena" class="gallery-img">
+                <div class="gallery-caption">"Mi corazón late solo por ti"</div>
+            </div>
+            
+            <!-- Imagen 6 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="6.jpg.jpeg" alt="Pareja caminando" class="gallery-img">
+                <div class="gallery-caption">"Quiero caminar por la vida a tu lado"</div>
+            </div>
+            
+            <!-- Imagen 7 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="7.jpg.jpeg" alt="Pareja compartiendo helado" class="gallery-img">
+                <div class="gallery-caption">"Los pequeños momentos contigo son extraordinarios"</div>
+            </div>
+            
+            <!-- Imagen 8 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="8.jpg.jpeg" alt="Pareja al atardecer" class="gallery-img">
+                <div class="gallery-caption">"Cada atardecer es más bello a tu lado"</div>
+            </div>
+            
+            <!-- Imagen 9 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="9.jpg.jpeg" alt="Pareja bailando" class="gallery-img">
+                <div class="gallery-caption">"La vida es un baile y quiero bailarla contigo"</div>
+            </div>
+            
+            <!-- Imagen 10 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="10.jpg.jpeg" alt="Pareja cocinando" class="gallery-img">
+                <div class="gallery-caption">"Hasta las tareas más simples son especiales contigo"</div>
+            </div>
+            
+            <!-- Imagen 11 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="11.jpg.jpeg" alt="Cartas de amor" class="gallery-img">
+                <div class="gallery-caption">"Mis palabras no alcanzan para describir lo que siento"</div>
+            </div>
+            
+            <!-- Imagen 12 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="12.jpg.jpeg" alt="Pareja en la lluvia" class="gallery-img">
+                <div class="gallery-caption">"Contigo hasta en la tormenta"</div>
+            </div>
+            
+            <!-- Imagen 13 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="13.jpg.jpeg" alt="Pareja tomando café" class="gallery-img">
+                <div class="gallery-caption">"Las mañanas son mejores cuando te tengo cerca"</div>
+            </div>
+            
+            <!-- Imagen 14 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pareja viendo estrellas" class="gallery-img">
+                <div class="gallery-caption">"Eres mi estrella más brillante"</div>
+            </div>
+            
+            <!-- Imagen 15 -->
+            <div class="gallery-item animate_animated animate_fadeIn">
+                <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pareja reconciliándose" class="gallery-img">
+                <div class="gallery-caption">"El amor verdadero siempre encuentra el camino de vuelta"</div>
+            </div>
+        </div>
+        
+        <div class="message animate_animated animate_fadeInUp">
+            <h2>Una promesa...</h2>
+            <p>Prometo escuchar más, entender mejor y amar más profundamente. Estoy dispuesto a trabajar en nosotros cada día, porque eres la persona más importante en mi vida.</p>
+            <p>Esta distancia duele, pero sé que nuestro amor es más fuerte que cualquier malentendido.</p>
+        </div>
+        
+        <footer class="animate_animated animate_fadeInUp">
+            <p>"El amor no es mirarse el uno al otro, sino mirar juntos en la misma dirección"</p>
+            <p>- Antoine de Saint-Exupéry -</p>
+            <button class="heart-btn" id="forgiveBtn">
+                <i class="fas fa-heart"></i> ¿Me perdonas?
+            </button>
+        </footer>
+    </div>
+    
+    <!-- Modal de Perdón -->
+    <div class="modal" id="forgiveModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 style="color: #ff6b6b; font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Gracias por darnos otra oportunidad</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0;">Este nuevo comienzo es el regalo más valioso que podía recibir.</p>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Prometo cuidar de nuestro amor como el tesoro más preciado.</p>
+            <div style="font-size: 3rem; color: #ff6b6b; animation: heartbeat 1.5s infinite;">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Efecto de corazones flotantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffb3b3', '#ffd8d8'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Animación del medidor de amor
+        function animateLoveMeter() {
+            const meter = document.getElementById('loveMeter');
+            const text = document.getElementById('meterText');
+            const phrases = [
+                "Nuestro amor es fuerte",
+                "Juntos podemos superar cualquier obstáculo",
+                "El amor todo lo puede",
+                "Eres mi persona favorita",
+                "El perdón fortalece el amor",
+                "Nada es imposible cuando estamos unidos"
+            ];
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 95) {
+                    clearInterval(interval);
+                } else {
+                    width += 5;
+                    meter.style.width = width + '%';
+                    
+                    // Cambiar texto cada cierto porcentaje
+                    if (width % 25 === 0) {
+                        text.textContent = phrases[width / 25 - 1];
+                    }
+                }
+            }, 200);
+        }
+        
+        // Modal de perdón
+        function setupModal() {
+            const modal = document.getElementById('forgiveModal');
+            const btn = document.getElementById('forgiveBtn');
+            const closeBtn = document.getElementById('closeModal');
+            
+            btn.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // Efectos de scroll
+        function setupScrollAnimations() {
+            const animateElements = document.querySelectorAll('.animate__animated');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        const animation = entry.target.dataset.animation || 'animate__fadeInUp';
+                        entry.target.classList.add(animation);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(el => {
+                el.style.opacity = 0;
+                observer.observe(el);
+            });
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            animateLoveMeter();
+            setupModal();
+            setupScrollAnimations();
+            
+            // Efecto de latido para el botón
+            const heartBtn = document.getElementById('forgiveBtn');
+            setInterval(() => {
+                heartBtn.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    heartBtn.style.transform = 'scale(1)';
+                }, 500);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
